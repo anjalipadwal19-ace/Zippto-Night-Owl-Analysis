@@ -1345,7 +1345,7 @@ def render_plot(fig, key, height=370, show_legend=None):
     )
     st.plotly_chart(
         fig,
-        use_container_width=True,
+        width="stretch",
         key=key,
         config={"displaylogo": False, "displayModeBar": False},
     )
