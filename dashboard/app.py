@@ -264,20 +264,24 @@ div[data-baseweb="popover"]::-webkit-scrollbar-track {
     background:var(--panel2);
 }
 
-/* Sidebar multiselect selected tags — matched to code2.py */
-[data-testid="stSidebar"] [data-baseweb="tag"] {
-    background: var(--tag-bg) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 6px !important;
+/* Sidebar multiselect controls: explicitly theme the BaseWeb control surface.
+   Streamlit/BaseWeb can otherwise retain its default dark control background. */
+[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] > div,
+[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] [role="combobox"],
+[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] input {
+    background: var(--panel) !important;
+    background-color: var(--panel) !important;
+    color: var(--text) !important;
+    -webkit-text-fill-color: var(--text) !important;
+    border-color: var(--border) !important;
 }
 
-[data-testid="stSidebar"] [data-baseweb="tag"] span {
-    color: var(--tag-text) !important;
-    font-weight: 600 !important;
-}
 
-[data-testid="stSidebar"] [data-baseweb="tag"] svg {
-    fill: var(--tag-text) !important;
+/* Keep the filter field and its border readable in both appearance modes. */
+[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] {
+    background: var(--panel) !important;
+    border-color: var(--border) !important;
+    border-radius: 9px !important;
 }
 
 [data-testid="stMetric"] {
@@ -681,6 +685,18 @@ hr { border-color:var(--border) !important; }
     color:var(--text) !important;
     border-color:var(--border) !important;
 }
+[data-testid="stSidebar"] [data-baseweb="tag"],
+[data-testid="stSidebar"] [data-baseweb="tag"] * {
+    background:var(--tag-bg) !important;
+    color:var(--tag-text) !important;
+    -webkit-text-fill-color:var(--tag-text) !important;
+    fill:var(--tag-text) !important;
+}
+[data-testid="stSidebar"] [data-baseweb="tag"] button,
+[data-testid="stSidebar"] [data-baseweb="tag"] svg {
+    color:var(--tag-text) !important;
+    fill:var(--tag-text) !important;
+}
 
 /* Buttons, including Ask the Data submit and clear controls. */
 .stButton > button,
@@ -788,6 +804,7 @@ hr { border-color:var(--border) !important; }
     border-color:var(--border) !important;
     box-shadow:none !important;
 }
+
 [data-testid="stSidebar"] [data-baseweb="select"] input::placeholder {
     color:var(--muted) !important;
     -webkit-text-fill-color:var(--muted) !important;
@@ -892,6 +909,25 @@ hr { border-color:var(--border) !important; }
     border-color:var(--border) !important;
     box-shadow:none !important;
 }
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] > span,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] > div {
+    background:var(--tag-bg) !important;
+    background-color:var(--tag-bg) !important;
+    color:var(--tag-text) !important;
+    -webkit-text-fill-color:var(--tag-text) !important;
+    border:1px solid var(--border) !important;
+    border-radius:7px !important;
+    box-shadow:none !important;
+}
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] button,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] svg {
+    color:var(--tag-text) !important;
+    -webkit-text-fill-color:var(--tag-text) !important;
+    fill:var(--tag-text) !important;
+    background:transparent !important;
+}
 [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] svg {
     color:var(--muted) !important;
     fill:var(--muted) !important;
@@ -915,6 +951,24 @@ hr { border-color:var(--border) !important; }
     border-left:4px solid var(--accent) !important;
     border-radius:10px !important;
 }
+
+
+/* Sidebar multiselect selected tags */
+[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background: var(--tag-bg) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 6px !important;
+}
+
+[data-testid="stSidebar"] [data-baseweb="tag"] span {
+    color: var(--tag-text) !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stSidebar"] [data-baseweb="tag"] svg {
+    fill: var(--tag-text) !important;
+}
+
 
 """
 
