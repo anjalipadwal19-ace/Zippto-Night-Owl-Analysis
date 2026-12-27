@@ -38,34 +38,31 @@ HOUR_BANDS = [
 
 DARK = {
     "scheme": "dark",
-    # Main backgrounds
-    "bg": "#202832",
-    "panel": "#2C3744",
-    "panel2": "#364454",
-    "sidebar": "#19232E",
-    # Text
-    "text": "#F4F7FA",
-    "muted": "#B5C0CC",
-    # Borders and chart grid
-    "border": "#465565",
-    "grid": "#3D4B5A",
-    # Accent colors
-    "accent": "#42B8A5",
-    "on_accent": "#102B29",
-    "blue": "#78A9D1",
-    "gold": "#D9B66F",
-    "red": "#E18484",
-    "green": "#65C49B",
-    # Shadows
-    "shadow": "0 4px 16px rgba(0,0,0,.22)",
-    # Hero section
-    "hero_start": "#285D63",
-    "hero_end": "#263F50",
-    "hero_text": "#F4FAFA",
-    # Tags
-    "tag_bg": "#354F59",
-    "tag_text": "#A8E5DC",
+    "bg": "#111C2A",
+    "panel": "#1B2A3A",
+    "panel2": "#22364A",
+    "sidebar": "#172638",
+    "text": "#E3ECF5",
+    "muted": "#9AADC0",
+    "border": "#30465C",
+    "grid": "#2B4055",
+    "accent": "#579ACB",
+    "on_accent": "#FFFFFF",
+    "blue": "#6BA9D6",
+    "gold": "#C5A66F",
+    "red": "#D78383",
+    "green": "#79B69A",
+    "shadow": "0 3px 14px rgba(0,0,0,.20)",
+
+    # Blue gradient
+    "hero_start": "#315B7D",
+    "hero_end": "#18364F",
+    "hero_text": "#EAF3FA",
+
+    "tag_bg": "#29445D",
+    "tag_text": "#9CC9E8",
 }
+
 
 LIGHT = {
     "scheme": "light",
