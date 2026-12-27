@@ -935,6 +935,67 @@ hr { border-color:var(--border) !important; }
     color:var(--text) !important;
 }
 
+
+/* ============================================================
+   SUBMISSION FIX: sidebar multiselects + Experiment Lab warning
+   These overrides are deliberately last so BaseWeb/Streamlit
+   defaults cannot reintroduce dark fields or red chips in Light mode.
+   ============================================================ */
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"],
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [role="combobox"],
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] [data-baseweb="value-container"],
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] [data-baseweb="input"] {
+    background:var(--panel) !important;
+    background-color:var(--panel) !important;
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    border-color:var(--border) !important;
+    box-shadow:none !important;
+}
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] > span,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] > div {
+    background:var(--tag-bg) !important;
+    background-color:var(--tag-bg) !important;
+    color:var(--tag-text) !important;
+    -webkit-text-fill-color:var(--tag-text) !important;
+    border:1px solid var(--border) !important;
+    border-radius:7px !important;
+    box-shadow:none !important;
+}
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] button,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] svg {
+    color:var(--tag-text) !important;
+    -webkit-text-fill-color:var(--tag-text) !important;
+    fill:var(--tag-text) !important;
+    background:transparent !important;
+}
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] svg {
+    color:var(--muted) !important;
+    fill:var(--muted) !important;
+}
+
+/* Keep the Experiment Lab statistical caveat readable in both themes. */
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stAlert"],
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stAlert"] > div,
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stAlert"] p,
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stAlert"] span,
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stAlert"] strong {
+    background:var(--panel) !important;
+    background-color:var(--panel) !important;
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    opacity:1 !important;
+}
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stAlert"] {
+    border:1px solid var(--border) !important;
+    border-left:4px solid var(--accent) !important;
+    border-radius:10px !important;
+}
+
 """
 
 st.markdown(
