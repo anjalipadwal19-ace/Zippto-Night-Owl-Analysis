@@ -1,0 +1,3 @@
+metric,free_mean,control_mean,difference,ci95_low,ci95_high,p_value,method
+overall_aov_per_order,558.5881880959098,558.1476982644152,0.440489831494574,-2.1626687380068406,2.9982651000349447,0.7484503099380124,"User-level nonparametric bootstrap; 5,000 resamples per arm; ratio of summed GMV to summed orders"
+night_aov_per_order,475.53594071346964,474.54272205460296,0.9932186588666809,-4.217574442425179,6.282517603048125,0.7038592281543691,"User-level nonparametric bootstrap; 5,000 resamples per arm; ratio of summed GMV to summed orders"

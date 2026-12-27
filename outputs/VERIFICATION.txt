@@ -1,0 +1,12 @@
+Notebook execution: PASS (full local execution against included source ZIP; only the Colab upload step was adapted to use the bundled ZIP path; browser download call skipped).
+Notebook reproducibility: PASS (12 answers, unit economics, experiment outputs, AOV bootstrap, weekly trend, forecast, daytime cohort export and dashboard data regenerated).
+Night store-cost reconciliation: PASS (57 calendar nights; expected and allocated total both ₹2,097,600).
+Experiment randomization city-balance check: PASS (chi-square p-value 0.492489; observed city balance only).
+Dashboard Python syntax compilation: PASS.
+Dashboard runtime/browser interaction test: NOT RUN in this build environment (Streamlit is not installed here); run locally and on deployment.
+CFO memo page count: PASS (1 page).
+Final report: 9 pages including final validation addendum.
+Existing public GitHub repository: URL not supplied in this build; owner must push the updated project files.
+Previously shared Streamlit URL: https://zippto-night-owl-analysis-ez23bnsdpnhfo3pwtaeyjp.streamlit.app/ (not live-verified in this build; redeploy after pushing changes).
+Public report link: NOT PUBLISHED (requires account owner action).
+Live URL testing: PENDING confirmation that the updated code redeployed and works.

@@ -1,0 +1,9 @@
+FINAL VALIDATION UPDATE
+======================
+Added overall and night order-weighted AOV inference using a 5,000-resample user-level bootstrap.
+Added daytime behaviour by night-user cohort CSV export.
+Added experiment city-balance table and randomization-check text output.
+Upgraded Ask the Data to a session-persistent chat-style interface covering the core project metrics and bonus outputs.
+App is intentionally described as rule-based; no external LLM API is used.
+App syntax and notebook JSON are checked in the build validation.
+Public GitHub creation, report publication and Streamlit deployment require owner account access and remain external steps.

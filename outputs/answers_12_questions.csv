@@ -1,0 +1,13 @@
+question,answer,query_or_method,interpretation
+1,"316,981 delivered orders after cleaning (all 16 weeks)",COUNT(*) on cleaned delivered orders,"Deduplicated, test-excluded, delivered status only."
+2,"Bengaluru: ₹32,123,771.74; Mumbai: ₹29,164,027.49; Gurugram: ₹17,017,372.66; Hyderabad: ₹16,815,852.52","SUM(net_gmv) by city since launch, descending",Net GMV is gross GMV plus linked negative refund GMV.
+3,16.89%,Night delivered orders / all delivered orders since launch,Night is 00:00–03:59 IST.
+4,Night AOV ₹475.08; Day AOV ₹575.30,AVG(gmv) by night/day since launch,Night baskets have lower average GMV.
+5,Night 80.31%; Day 66.58%,On-time delivered orders / delivered orders by night/day,On-time means delivered_minutes <= promised_minutes.
+6,Night CM/order ₹-25.62; Day CM/order ₹94.88,Contribution divided by delivered orders by night/day,"Includes rider, packaging and allocated night store costs."
+7,Hyderabad (₹-56.49 per night order),City with lowest average night contribution,All night-enabled store-night costs allocated to city night orders.
+8,"85.72% (7,687 of 8,968 night customers)",Night customers with 2+ night orders / all night customers,Repeat rate is customer-based.
+9,Night 2.72%; Day 1.81%,Linked refunded GMV / delivered GMV by original order period,Refunds are assigned to the original order's time band.
+10,"3,702 duplicate order rows removed",Raw row count minus distinct order IDs,"Exact duplicates are a subset, not an additional count."
+11,"102,224 raw rows stamped in UTC",Count raw rows from legacy_pos source,Legacy timestamps converted to IST.
+12,Free delivery 0.7467; Control 0.6501; lift 14.85%,Night delivered orders / all assigned users by experiment arm,Intention-to-treat denominator includes assigned users with zero orders.

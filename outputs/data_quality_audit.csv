@@ -1,0 +1,10 @@
+issue,raw_rows_or_finding,after_cleaning_or_retained,rows_removed_or_affected,fix_applied,validation_or_note
+Raw order rows,340249,340249,0,Starting population from source orders.csv,"340,249 raw rows"
+Duplicate order IDs,3702,0,3702,Keep one row per order_id; prefer app over legacy_pos,"3,702 extra rows removed; 1,133 exact duplicates are a subset"
+Exact duplicate rows,1133,0,1133,Removed through order_id deduplication,Included within duplicate order ID count; do not add again
+Test orders,917,0,917,"Deduplicate first, then exclude is_test rows",900 test rows remained after deduplication and were excluded
+Non-canonical city spellings,102359,0,102359,"Trim, lowercase and map 13 raw labels to four canonical cities",0 unmapped city rows
+UTC timestamp rows,102224,0,102224,Parse legacy_pos as UTC; localize app timestamps as IST; convert all to Asia/Kolkata,All retained timestamps normalized to IST
+Refund transactions,10128,10005,123,Deduplicate by order_id; preserve negative refund rows and link -R suffix to original delivered order,"10,005 retained refund rows; report states all linked to delivered orders"
+Cancelled orders,8793,8661,132,"Deduplicate, exclude test rows, retain separately from delivered orders","8,661 cleaned cancelled rows; excluded from delivered-order answers"
+Delivered orders,317851,316981,870,Deduplicate and exclude test orders; retain status=DELIVERED,"316,981 cleaned delivered orders across all 16 weeks"
