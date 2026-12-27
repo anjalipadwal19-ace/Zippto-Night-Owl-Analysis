@@ -264,49 +264,20 @@ div[data-baseweb="popover"]::-webkit-scrollbar-track {
     background:var(--panel2);
 }
 
-/* Sidebar multiselect controls: explicitly theme the BaseWeb control surface.
-   Streamlit/BaseWeb can otherwise retain its default dark control background. */
-[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] > div,
-[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] [role="combobox"],
-[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] input {
-    background: var(--panel) !important;
-    background-color: var(--panel) !important;
-    color: var(--text) !important;
-    -webkit-text-fill-color: var(--text) !important;
-    border-color: var(--border) !important;
-}
-
-/* Selected city/hour/week/experiment chips follow the active appearance. */
-[data-testid="stSidebar"] .stMultiSelect [data-baseweb="tag"],
-[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="tag"],
-[data-testid="stSidebar"] .stMultiSelect span[data-baseweb="tag"] {
+/* Sidebar multiselect selected tags — matched to code2.py */
+[data-testid="stSidebar"] [data-baseweb="tag"] {
     background: var(--tag-bg) !important;
-    background-color: var(--tag-bg) !important;
-    color: var(--tag-text) !important;
     border: 1px solid var(--border) !important;
-    border-radius: 7px !important;
-    box-shadow: none !important;
+    border-radius: 6px !important;
 }
 
-[data-testid="stSidebar"] .stMultiSelect [data-baseweb="tag"] *,
-[data-testid="stSidebar"] .stMultiSelect [data-baseweb="tag"] span {
+[data-testid="stSidebar"] [data-baseweb="tag"] span {
     color: var(--tag-text) !important;
-    -webkit-text-fill-color: var(--tag-text) !important;
     font-weight: 600 !important;
 }
 
-[data-testid="stSidebar"] .stMultiSelect [data-baseweb="tag"] svg,
-[data-testid="stSidebar"] .stMultiSelect [data-baseweb="tag"] button {
-    color: var(--tag-text) !important;
+[data-testid="stSidebar"] [data-baseweb="tag"] svg {
     fill: var(--tag-text) !important;
-    background: transparent !important;
-}
-
-/* Keep the filter field and its border readable in both appearance modes. */
-[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] {
-    background: var(--panel) !important;
-    border-color: var(--border) !important;
-    border-radius: 9px !important;
 }
 
 [data-testid="stMetric"] {
@@ -710,18 +681,6 @@ hr { border-color:var(--border) !important; }
     color:var(--text) !important;
     border-color:var(--border) !important;
 }
-[data-testid="stSidebar"] [data-baseweb="tag"],
-[data-testid="stSidebar"] [data-baseweb="tag"] * {
-    background:var(--tag-bg) !important;
-    color:var(--tag-text) !important;
-    -webkit-text-fill-color:var(--tag-text) !important;
-    fill:var(--tag-text) !important;
-}
-[data-testid="stSidebar"] [data-baseweb="tag"] button,
-[data-testid="stSidebar"] [data-baseweb="tag"] svg {
-    color:var(--tag-text) !important;
-    fill:var(--tag-text) !important;
-}
 
 /* Buttons, including Ask the Data submit and clear controls. */
 .stButton > button,
@@ -829,26 +788,6 @@ hr { border-color:var(--border) !important; }
     border-color:var(--border) !important;
     box-shadow:none !important;
 }
-[data-testid="stSidebar"] [data-baseweb="tag"],
-[data-testid="stSidebar"] [data-baseweb="tag"] > span,
-[data-testid="stSidebar"] [data-baseweb="tag"] > div,
-[data-testid="stSidebar"] [data-baseweb="tag"] span,
-[data-testid="stSidebar"] [data-baseweb="tag"] p {
-    background:var(--tag-bg) !important;
-    background-color:var(--tag-bg) !important;
-    color:var(--tag-text) !important;
-    -webkit-text-fill-color:var(--tag-text) !important;
-    border-color:var(--border) !important;
-    opacity:1 !important;
-}
-[data-testid="stSidebar"] [data-baseweb="tag"] svg,
-[data-testid="stSidebar"] [data-baseweb="tag"] button,
-[data-testid="stSidebar"] [data-baseweb="tag"] button svg {
-    color:var(--tag-text) !important;
-    fill:var(--tag-text) !important;
-    background:transparent !important;
-    opacity:1 !important;
-}
 [data-testid="stSidebar"] [data-baseweb="select"] input::placeholder {
     color:var(--muted) !important;
     -webkit-text-fill-color:var(--muted) !important;
@@ -953,25 +892,6 @@ hr { border-color:var(--border) !important; }
     border-color:var(--border) !important;
     box-shadow:none !important;
 }
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] > span,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] > div {
-    background:var(--tag-bg) !important;
-    background-color:var(--tag-bg) !important;
-    color:var(--tag-text) !important;
-    -webkit-text-fill-color:var(--tag-text) !important;
-    border:1px solid var(--border) !important;
-    border-radius:7px !important;
-    box-shadow:none !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] *,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] button,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] svg {
-    color:var(--tag-text) !important;
-    -webkit-text-fill-color:var(--tag-text) !important;
-    fill:var(--tag-text) !important;
-    background:transparent !important;
-}
 [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] svg {
     color:var(--muted) !important;
     fill:var(--muted) !important;
@@ -994,80 +914,6 @@ hr { border-color:var(--border) !important; }
     border:1px solid var(--border) !important;
     border-left:4px solid var(--accent) !important;
     border-radius:10px !important;
-}
-
-
-
-/* FINAL VISIBILITY OVERRIDES — sidebar filters + Experiment Lab callouts */
-/* Keep the BaseWeb multiselect surface consistent with the selected theme. */
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="select"],
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="select"] > div,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [role="combobox"],
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="value-container"] {
-    background: var(--panel) !important;
-    background-color: var(--panel) !important;
-    color: var(--text) !important;
-    border-color: var(--border) !important;
-    box-shadow: none !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] input,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] input::placeholder {
-    color: var(--muted) !important;
-    -webkit-text-fill-color: var(--muted) !important;
-    background: transparent !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="tag"],
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="tag"] > span {
-    background: var(--tag-bg) !important;
-    background-color: var(--tag-bg) !important;
-    color: var(--tag-text) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 7px !important;
-    opacity: 1 !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="tag"] *,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="tag"] svg,
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] div[data-baseweb="tag"] button {
-    color: var(--tag-text) !important;
-    fill: var(--tag-text) !important;
-    -webkit-text-fill-color: var(--tag-text) !important;
-    opacity: 1 !important;
-}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] svg {
-    color: var(--muted) !important;
-    fill: var(--muted) !important;
-    opacity: 1 !important;
-}
-
-/* Streamlit alerts can retain their own warning tint; override the complete
-   alert surface and text so the Experiment Lab caveat is readable in both themes. */
-.stApp [data-testid="stAlert"],
-.stApp [data-testid="stAlert"] > div,
-.stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"],
-.stApp [data-testid="stAlert"] [data-testid="stAlertContent"] {
-    background: var(--panel) !important;
-    background-color: var(--panel) !important;
-    border-color: var(--border) !important;
-    opacity: 1 !important;
-}
-.stApp [data-testid="stAlert"],
-.stApp [data-testid="stAlert"] p,
-.stApp [data-testid="stAlert"] span,
-.stApp [data-testid="stAlert"] strong,
-.stApp [data-testid="stAlert"] li,
-.stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {
-    color: var(--text) !important;
-    -webkit-text-fill-color: var(--text) !important;
-    opacity: 1 !important;
-}
-.stApp [data-testid="stAlert"] svg {
-    color: var(--accent) !important;
-    fill: var(--accent) !important;
-}
-.stApp [data-testid="stAlert"] a {
-    color: var(--accent) !important;
-    -webkit-text-fill-color: var(--accent) !important;
-    text-decoration: underline !important;
 }
 
 """
