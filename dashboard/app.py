@@ -795,6 +795,149 @@ hr { border-color:var(--border) !important; }
     color:var(--text) !important;
 }
 
+
+/* ============================================================
+   HARD OVERRIDE: sidebar + Experiment Lab theme responsiveness
+   Uses the CSS variables rebuilt from the Appearance selector.
+   ============================================================ */
+
+/* Sidebar surfaces: Streamlit has multiple nested sidebar layers. */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div,
+[data-testid="stSidebar"] > div:first-child,
+[data-testid="stSidebarContent"],
+[data-testid="stSidebarUserContent"],
+[data-testid="stSidebar"] section {
+    background:var(--sidebar) !important;
+    background-color:var(--sidebar) !important;
+    color:var(--text) !important;
+}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"],
+[data-testid="stSidebar"] [data-testid="stElementContainer"],
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+    color:var(--text) !important;
+}
+
+/* All sidebar filter widgets, including BaseWeb's inner layers. */
+[data-testid="stSidebar"] [data-testid="stMultiSelect"],
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] > div,
+[data-testid="stSidebar"] [data-baseweb="select"],
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"],
+[data-testid="stSidebar"] [data-baseweb="select"] input {
+    background:var(--panel) !important;
+    background-color:var(--panel) !important;
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    border-color:var(--border) !important;
+    box-shadow:none !important;
+}
+[data-testid="stSidebar"] [data-baseweb="tag"],
+[data-testid="stSidebar"] [data-baseweb="tag"] > span,
+[data-testid="stSidebar"] [data-baseweb="tag"] > div,
+[data-testid="stSidebar"] [data-baseweb="tag"] span,
+[data-testid="stSidebar"] [data-baseweb="tag"] p {
+    background:var(--tag-bg) !important;
+    background-color:var(--tag-bg) !important;
+    color:var(--tag-text) !important;
+    -webkit-text-fill-color:var(--tag-text) !important;
+    border-color:var(--border) !important;
+    opacity:1 !important;
+}
+[data-testid="stSidebar"] [data-baseweb="tag"] svg,
+[data-testid="stSidebar"] [data-baseweb="tag"] button,
+[data-testid="stSidebar"] [data-baseweb="tag"] button svg {
+    color:var(--tag-text) !important;
+    fill:var(--tag-text) !important;
+    background:transparent !important;
+    opacity:1 !important;
+}
+[data-testid="stSidebar"] [data-baseweb="select"] input::placeholder {
+    color:var(--muted) !important;
+    -webkit-text-fill-color:var(--muted) !important;
+}
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] label *,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    opacity:1 !important;
+}
+[data-testid="stSidebar"] [data-baseweb="popover"],
+[data-testid="stSidebar"] [data-baseweb="popover"] *,
+[data-testid="stSidebar"] [role="listbox"],
+[data-testid="stSidebar"] [role="option"] {
+    background:var(--panel) !important;
+    background-color:var(--panel) !important;
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+}
+[data-testid="stSidebar"] [role="option"][aria-selected="true"] {
+    background:var(--panel2) !important;
+    color:var(--text) !important;
+}
+
+/* Appearance radio and other sidebar controls. */
+[data-testid="stSidebar"] [role="radiogroup"] *,
+[data-testid="stSidebar"] [role="radio"] {
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+}
+[data-testid="stSidebar"] [role="radio"] > div:first-child {
+    border-color:var(--accent) !important;
+}
+
+/* Experiment Lab: headings, copy, metrics, tables and alerts. */
+[data-testid="stTabs"] [role="tabpanel"] h1,
+[data-testid="stTabs"] [role="tabpanel"] h2,
+[data-testid="stTabs"] [role="tabpanel"] h3,
+[data-testid="stTabs"] [role="tabpanel"] h4,
+[data-testid="stTabs"] [role="tabpanel"] p,
+[data-testid="stTabs"] [role="tabpanel"] li,
+[data-testid="stTabs"] [role="tabpanel"] label,
+[data-testid="stTabs"] [role="tabpanel"] span,
+[data-testid="stTabs"] [role="tabpanel"] strong {
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    opacity:1 !important;
+}
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stCaptionContainer"],
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stCaptionContainer"] * {
+    color:var(--muted) !important;
+    -webkit-text-fill-color:var(--muted) !important;
+    opacity:1 !important;
+}
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stMetric"],
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stMetric"] > div {
+    background:var(--panel) !important;
+    background-color:var(--panel) !important;
+    border-color:var(--border) !important;
+}
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stMetricLabel"] *,
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stMetricValue"] * {
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+}
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stAlert"],
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stAlert"] > div,
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stAlert"] * {
+    background-color:var(--panel) !important;
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    border-color:var(--border) !important;
+    opacity:1 !important;
+}
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stDataFrame"],
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stTable"] {
+    background:var(--panel) !important;
+    color:var(--text) !important;
+}
+[data-testid="stTabs"] [role="tabpanel"] [data-testid="stPlotlyChart"] {
+    background:var(--panel) !important;
+    color:var(--text) !important;
+}
+
 """
 
 st.markdown(
