@@ -995,13 +995,16 @@ def load_data():
         )
 
     orders = pd.read_csv(orders_path, compression="gzip")
-    orders["customer_id"] = (
-        orders["customer_id"].astype("string").str.strip()
-    )
-    required = {"order_id", "customer_id", "city", "created_at_ist", "gmv", "contribution"}
+    required = {
+        "order_id", "customer_id", "city", "created_at_ist", "gmv", "contribution"
+    }
     missing = sorted(required - set(orders.columns))
     if missing:
-        raise ValueError("Cleaned orders file is missing required columns: " + ", ".join(missing))
+        raise ValueError(
+            "Cleaned orders file is missing required columns: " + ", ".join(missing)
+        )
+
+    orders["customer_id"] = orders["customer_id"].astype("string").str.strip()
 
     # Validate Order IDs.
     orders["order_id"] = orders["order_id"].astype("string").str.strip()
@@ -1032,10 +1035,8 @@ def load_data():
             .isin(["true", "1", "yes", "y"])
         )
 
-        orders = orders[
-            launch_flag
-            & (orders["created_at_ist"] >= LAUNCH_TS)
-        ].copy()
+        # An explicit launch flag is authoritative when it is present.
+        orders = orders[launch_flag].copy()
 
     else:
         orders = orders[
@@ -2054,10 +2055,9 @@ with tabs[5]:
     forecast = load_output("night_demand_forecast.csv")
     if forecast is None:
         st.info(
-            f"Official full-cohort night repeat rate: **{pct(official_repeat_rate)}**. "
-            "Calculated as customers with 2 or more night orders divided by "
-            "customers with at least 1 night order. "
-            "This metric uses the complete loaded cohort, independently of sidebar filters."
+            "Optional forecast file not found. Add "
+            "outputs/night_demand_forecast.csv from the forecasting notebook "
+            "to display the forecast table and chart."
         )
     else:
         show_table(
