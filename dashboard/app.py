@@ -267,20 +267,49 @@ div[data-baseweb="popover"]::-webkit-scrollbar-track {
     background:var(--panel2);
 }
 
-/* Sidebar multiselect selected tags */
-[data-testid="stSidebar"] [data-baseweb="tag"] {
-    background: var(--tag-bg) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 6px !important;
+/* Sidebar multiselect controls: explicitly theme the BaseWeb control surface.
+   Streamlit/BaseWeb can otherwise retain its default dark control background. */
+[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] > div,
+[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] [role="combobox"],
+[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] input {
+    background: var(--panel) !important;
+    background-color: var(--panel) !important;
+    color: var(--text) !important;
+    -webkit-text-fill-color: var(--text) !important;
+    border-color: var(--border) !important;
 }
 
-[data-testid="stSidebar"] [data-baseweb="tag"] span {
+/* Selected city/hour/week/experiment chips follow the active appearance. */
+[data-testid="stSidebar"] .stMultiSelect [data-baseweb="tag"],
+[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="tag"],
+[data-testid="stSidebar"] .stMultiSelect span[data-baseweb="tag"] {
+    background: var(--tag-bg) !important;
+    background-color: var(--tag-bg) !important;
     color: var(--tag-text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stSidebar"] .stMultiSelect [data-baseweb="tag"] *,
+[data-testid="stSidebar"] .stMultiSelect [data-baseweb="tag"] span {
+    color: var(--tag-text) !important;
+    -webkit-text-fill-color: var(--tag-text) !important;
     font-weight: 600 !important;
 }
 
-[data-testid="stSidebar"] [data-baseweb="tag"] svg {
+[data-testid="stSidebar"] .stMultiSelect [data-baseweb="tag"] svg,
+[data-testid="stSidebar"] .stMultiSelect [data-baseweb="tag"] button {
+    color: var(--tag-text) !important;
     fill: var(--tag-text) !important;
+    background: transparent !important;
+}
+
+/* Keep the filter field and its border readable in both appearance modes. */
+[data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] {
+    background: var(--panel) !important;
+    border-color: var(--border) !important;
+    border-radius: 9px !important;
 }
 
 [data-testid="stMetric"] {
@@ -538,6 +567,232 @@ hr { border-color:var(--border) !important; }
 }
 @media(max-width:520px) {
     .kpi-grid { grid-template-columns:1fr; }
+}
+
+/* ============================================================
+   THEME CONTRAST PATCH: alerts, tabs, charts and interactive areas
+   ============================================================ */
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div {
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    opacity:1 !important;
+}
+[data-testid="stAlert"] svg {
+    fill:var(--accent) !important;
+    color:var(--accent) !important;
+}
+/* Streamlit may render some alert types with a tinted surface; preserve
+   readable foreground text regardless of the alert variant. */
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] a {
+    color:var(--accent) !important;
+}
+
+/* Consistent readable text for all buttons, including Ask Data controls. */
+.stButton > button,
+[data-testid="stFormSubmitButton"] > button,
+[data-testid="stDownloadButton"] > button {
+    color:var(--text) !important;
+    border-color:var(--border) !important;
+}
+.stButton > button *,
+[data-testid="stFormSubmitButton"] > button * {
+    color:inherit !important;
+    -webkit-text-fill-color:currentColor !important;
+}
+
+/* Keep tab labels visible and clearly identify the active tab. */
+[data-testid="stTabs"] [role="tab"] p,
+[data-testid="stTabs"] [role="tab"] span {
+    color:var(--muted) !important;
+    -webkit-text-fill-color:var(--muted) !important;
+    opacity:1 !important;
+}
+[data-testid="stTabs"] [role="tab'][aria-selected="true"] p,
+[data-testid="stTabs"] [role="tab'][aria-selected="true"] span {
+    color:var(--accent) !important;
+    -webkit-text-fill-color:var(--accent) !important;
+    font-weight:800 !important;
+}
+
+/* Plotly chart title, axes, legends and labels use the selected palette. */
+[data-testid="stPlotlyChart"] .main-svg text,
+[data-testid="stPlotlyChart"] .gtitle,
+[data-testid="stPlotlyChart"] .xtitle,
+[data-testid="stPlotlyChart"] .ytitle {
+    fill:var(--text) !important;
+}
+[data-testid="stPlotlyChart"] .gtitle {
+    font-weight:750 !important;
+}
+
+/* Data editor/table controls and pagination stay legible in both themes. */
+[data-testid="stDataFrame"],
+[data-testid="stTable"],
+[data-testid="stNumberInput"] button,
+[data-testid="stSelectbox"] button {
+    color:var(--text) !important;
+}
+[data-testid="stDataFrame"] *,
+[data-testid="stTable"] * {
+    color:var(--text) !important;
+}
+
+/* ============================================================
+   FINAL CONTRAST FIX: all five dashboard tabs + sidebar
+   These rules intentionally style presentation only; they do
+   not change data, calculations, widget keys or interactions.
+   ============================================================ */
+
+/* Alerts and callouts (st.info / st.warning / st.success / st.error). */
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] strong,
+[data-testid="stAlert"] a {
+    background-color:var(--panel) !important;
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    opacity:1 !important;
+}
+[data-testid="stAlert"] {
+    border:1px solid var(--border) !important;
+    border-radius:10px !important;
+}
+
+/* Inputs: cover the outer widget, BaseWeb control and native field. */
+[data-testid="stTextInput"],
+[data-testid="stNumberInput"],
+[data-testid="stTextArea"],
+[data-testid="stTextInput"] > div,
+[data-testid="stNumberInput"] > div,
+[data-testid="stTextArea"] > div,
+[data-testid="stTextInput"] [data-baseweb="input"],
+[data-testid="stNumberInput"] [data-baseweb="input"],
+[data-testid="stTextArea"] [data-baseweb="textarea"],
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stTextArea"] textarea {
+    background:var(--panel) !important;
+    background-color:var(--panel) !important;
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    border-color:var(--border) !important;
+    caret-color:var(--text) !important;
+}
+[data-testid="stTextInput"] input::placeholder,
+[data-testid="stNumberInput"] input::placeholder,
+[data-testid="stTextArea"] textarea::placeholder {
+    color:var(--muted) !important;
+    -webkit-text-fill-color:var(--muted) !important;
+    opacity:1 !important;
+}
+
+/* Sidebar filter labels, select surfaces, tags and clear/remove icons. */
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] .stCaption,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+}
+[data-testid="stSidebar"] [data-baseweb="select"],
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [role="combobox"] {
+    background:var(--panel) !important;
+    background-color:var(--panel) !important;
+    color:var(--text) !important;
+    border-color:var(--border) !important;
+}
+[data-testid="stSidebar"] [data-baseweb="tag"],
+[data-testid="stSidebar"] [data-baseweb="tag"] * {
+    background:var(--tag-bg) !important;
+    color:var(--tag-text) !important;
+    -webkit-text-fill-color:var(--tag-text) !important;
+    fill:var(--tag-text) !important;
+}
+[data-testid="stSidebar"] [data-baseweb="tag"] button,
+[data-testid="stSidebar"] [data-baseweb="tag"] svg {
+    color:var(--tag-text) !important;
+    fill:var(--tag-text) !important;
+}
+
+/* Buttons, including Ask the Data submit and clear controls. */
+.stButton > button,
+[data-testid="stFormSubmitButton"] button,
+[data-testid="stDownloadButton"] button,
+[data-testid="stNumberInput"] button,
+[data-testid="stSelectbox"] button {
+    background:var(--panel2) !important;
+    background-color:var(--panel2) !important;
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    border:1px solid var(--border) !important;
+}
+.stButton > button:hover,
+[data-testid="stFormSubmitButton"] button:hover,
+[data-testid="stDownloadButton"] button:hover {
+    border-color:var(--accent) !important;
+    filter:brightness(1.04);
+}
+.stButton > button *,
+[data-testid="stFormSubmitButton"] button *,
+[data-testid="stDownloadButton"] button * {
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    fill:var(--text) !important;
+}
+
+/* Tab titles, headings and supporting copy. */
+[data-testid="stTabs"] [role="tab"] p,
+[data-testid="stTabs"] [role="tab"] span,
+[data-testid="stSubheader"] p,
+[data-testid="stHeader"] *,
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3,
+[data-testid="stMarkdownContainer"] h4 {
+    color:var(--text) !important;
+    -webkit-text-fill-color:var(--text) !important;
+    opacity:1 !important;
+}
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] *,
+[data-testid="stMarkdownContainer"] small {
+    color:var(--muted) !important;
+    -webkit-text-fill-color:var(--muted) !important;
+    opacity:1 !important;
+}
+
+/* Forecast and other Plotly charts: readable title, axes, ticks,
+   legend and hover text. Plotly layout is also themed in render_plot(). */
+[data-testid="stPlotlyChart"] .main-svg text,
+[data-testid="stPlotlyChart"] .gtitle,
+[data-testid="stPlotlyChart"] .xtitle,
+[data-testid="stPlotlyChart"] .ytitle,
+[data-testid="stPlotlyChart"] .legend text,
+[data-testid="stPlotlyChart"] .infolayer text {
+    fill:var(--text) !important;
+    color:var(--text) !important;
+}
+[data-testid="stPlotlyChart"] .gtitle {
+    font-weight:750 !important;
+}
+
+/* Order Explorer pagination and select controls. */
+[data-testid="stNumberInput"] button svg,
+[data-testid="stSelectbox"] svg {
+    fill:var(--text) !important;
+    color:var(--text) !important;
 }
 
 """
@@ -879,7 +1134,8 @@ def render_plot(fig, key, height=370, show_legend=None):
         paper_bgcolor=C["panel"],
         plot_bgcolor=C["panel"],
         colorway=[C["blue"], C["accent"], C["gold"], C["red"], C["green"]],
-        font=dict(family="Inter, Arial, sans-serif", size=12, color=C["text"]),
+        font=dict(family="Inter, Arial, sans-serif", size=13, color=C["text"]),
+        title=dict(font=dict(family="Inter, Arial, sans-serif", size=19, color=C["text"])),
         height=height,
         margin=dict(l=18, r=18, t=68, b=22),
         legend=dict(
@@ -900,6 +1156,7 @@ def render_plot(fig, key, height=370, show_legend=None):
         zerolinecolor=C["border"],
         linecolor=C["border"],
         tickfont=dict(color=C["muted"]),
+        title_font=dict(color=C["text"], size=13),
         automargin=True,
     )
     fig.update_yaxes(
@@ -907,6 +1164,7 @@ def render_plot(fig, key, height=370, show_legend=None):
         zerolinecolor=C["border"],
         linecolor=C["border"],
         tickfont=dict(color=C["muted"]),
+        title_font=dict(color=C["text"], size=13),
         automargin=True,
     )
     st.plotly_chart(
@@ -1819,113 +2077,87 @@ with tabs[6]:
 with tabs[7]:
     st.subheader("Ask the Data")
     st.caption(
-        "A transparent, rule-based analyst over the supplied project data. "
-        "It keeps the conversation in this browser session; it does not call an external LLM. "
-        "Answers use the full cleaned cohort unless explicitly described as filtered."
+        "A rule-based assistant over the filtered cleaned dataset. "
+        "It does not call an external AI model or invent answers."
     )
+    question = st.text_input(
+        "Ask a business question",
+        placeholder="Which city has the lowest night contribution per order?",
+        key="ask_data_question",
+    )
+    if st.button("Analyse", type="primary", key="ask_data_analyse"):
+        query = question.strip().lower()
+        if not query:
+            st.info("Enter a question first.")
+        elif filtered.empty:
+            st.warning("No filtered data is available.")
+        else:
+            night_filtered = filtered[filtered["is_night"]]
+            if any(word in query for word in ["lowest", "worst", "most negative"]) and "city" in query and "night" in query:
+                if night_filtered.empty:
+                    st.info("No night orders match the selected filters.")
+                else:
+                    result = night_filtered.groupby("city")["contribution"].mean().sort_values()
+                    st.write(
+                        f"Lowest night contribution per order: **{result.index[0]} "
+                        f"({money(result.iloc[0])})**."
+                    )
+                    show_table(
+                        result.rename("contribution_per_order").reset_index(),
+                        {
+                            "city": ("City", None),
+                            "contribution_per_order": ("Night contribution / order", money),
+                        },
+                    )
+            elif "night" in query and any(
+                word in query for word in ["margin", "contribution", "profit"]
+            ):
+                if night_filtered.empty:
+                    st.info("No night orders match the selected filters.")
+                else:
+                    st.write(
+                        f"Filtered night contribution per order: "
+                        f"**{money(night_filtered['contribution'].mean())}** "
+                        f"across {night_filtered['order_id'].nunique():,} orders."
+                    )
 
-    if "ask_data_history" not in st.session_state:
-        st.session_state.ask_data_history = []
-
-    def answer_business_question(question_text: str):
-        q = question_text.lower().strip()
-        full_night = df[df["is_night"]]
-        full_day = df[~df["is_night"]]
-        answers_file = load_output("answers_12_questions.csv")
-        audit_file = load_output("data_quality_audit.csv")
-        experiment_file = load_output("experiment_metrics.csv")
-        inference_file = load_output("experiment_inference.csv")
-        weekly_file = load_output("experiment_weekly.csv")
-        forecast_file = load_output("night_demand_forecast.csv")
-        bonus_file = load_output("daytime_behaviour_by_night_cohort.csv")
-
-        if any(x in q for x in ["forecast", "next four", "next 4", "future demand"]):
-            if forecast_file is None or forecast_file.empty:
-                return "The four-week forecast output is not available. Run the analysis notebook first."
-            return "Four-week directional night-demand forecast (linear baseline):\n" + forecast_file.to_string(index=False)
-        if any(x in q for x in ["novelty", "week by week", "weekly lift", "fade", "faded"]):
-            if weekly_file is None or weekly_file.empty:
-                return "Weekly experiment trend is not available. Run the analysis notebook first."
-            return "Weekly night orders per assigned user by experiment arm:\n" + weekly_file.to_string(index=False)
-        if any(x in q for x in ["daytime", "during the day", "day orders", "night users"]):
-            if bonus_file is not None and not bonus_file.empty:
-                return "Daytime behaviour by whether a customer placed any night order:\n" + bonus_file.to_string(index=False)
-            cohort = df.groupby("customer_id")["is_night"].any().rename("night_user")
-            cohort_df = df.join(cohort, on="customer_id")
-            daytime = cohort_df[~cohort_df["is_night"]].groupby("night_user").agg(day_orders=("order_id","nunique"), customers=("customer_id","nunique"))
-            daytime["day_orders_per_customer"] = daytime.day_orders / daytime.customers
-            return "Daytime behaviour by night-user cohort:\n" + daytime.to_string()
-        if any(x in q for x in ["experiment", "free delivery", "control", "treatment", "lift", "significance", "p-value", "p value", "confidence interval"]):
-            if experiment_file is not None and not experiment_file.empty:
-                exp_text = experiment_file.to_string(index=False)
+            elif "repeat" in query:
+                st.write(
+                    f"Official full-cohort night repeat rate: **{pct(official_repeat_rate)}**."
+                )
+            elif "aov" in query or "average order value" in query:
+                st.write(
+                    f"Filtered AOV: **{money(filtered['gmv'].mean())}** "
+                    f"across {filtered['order_id'].nunique():,} orders."
+                )
+            elif "on-time" in query or "ontime" in query or "on time" in query:
+                if "on_time" in filtered.columns:
+                    st.write(
+                        f"Filtered on-time delivery rate: "
+                        f"**{pct(filtered['on_time'].mean() * 100)}**."
+                    )
+                else:
+                    st.info("The cleaned dataset does not contain an on_time field.")
+            elif "city" in query and "gmv" in query:
+                value_col = "net_gmv" if "net_gmv" in filtered.columns else "gmv"
+                result = (
+                    filtered.groupby("city")[value_col]
+                    .sum(min_count=1)
+                    .sort_values(ascending=False)
+                )
+                show_table(
+                    result.rename(value_col).reset_index(),
+                    {"city": ("City", None), value_col: (value_col.replace("_", " ").title(), money)},
+                )
+            elif "orders" in query and "night" in query:
+                st.write(
+                    f"Filtered night delivered orders: **{night_filtered['order_id'].nunique():,}**."
+                )
             else:
-                exp_text = "Experiment metrics output is unavailable."
-            if inference_file is not None and not inference_file.empty:
-                exp_text += "\n\nUser-level inference (treatment minus control):\n" + inference_file.to_string(index=False)
-            return "Experiment summary (all assigned users; not restricted by sidebar filters):\n" + exp_text
-        if any(x in q for x in ["duplicate", "utc", "data quality", "cleaning", "test order", "city spelling", "refund rows"]):
-            if audit_file is None or audit_file.empty:
-                return "Data-quality audit output is unavailable."
-            return "Raw-data quality audit and fixes:\n" + audit_file.to_string(index=False)
-        if any(x in q for x in ["12 question", "business questions", "all answers", "question answers"]):
-            if answers_file is None or answers_file.empty:
-                return "The 12-question answer table is unavailable."
-            return "All 12 required business-question answers:\n" + answers_file.to_string(index=False)
-        if any(x in q for x in ["repeat", "returning customer"]):
-            customers_n = full_night.groupby("customer_id")["order_id"].nunique()
-            repeat = 100 * customers_n.ge(2).mean() if len(customers_n) else float("nan")
-            return f"Full-cohort night repeat rate: {repeat:.2f}% ({int(customers_n.ge(2).sum()):,} repeat night customers out of {len(customers_n):,} night customers)."
-        if any(x in q for x in ["refund", "refund rate"]):
-            if "refund_abs" not in df.columns:
-                return "Refund-linked GMV is not available in the dashboard dataset."
-            summary = df.groupby("is_night").agg(gmv=("gmv","sum"), refunded=("refund_abs","sum"))
-            summary["refund_rate_pct"] = 100 * summary.refunded / summary.gmv
-            summary.index = summary.index.map({True:"Night",False:"Day"})
-            return "Full-cohort refund rate by original order time band:\n" + summary.to_string()
-        if any(x in q for x in ["on time", "on-time", "ontime", "delivery punctuality"]):
-            if "on_time" not in df.columns:
-                return "On-time indicator is unavailable."
-            vals = df.groupby("is_night")["on_time"].mean() * 100
-            return f"Full-cohort on-time rate: night {vals.get(True, np.nan):.2f}%; day {vals.get(False, np.nan):.2f}%."
-        if any(x in q for x in ["aov", "average order value", "basket value"]):
-            vals = df.groupby("is_night")["gmv"].mean()
-            return f"Full-cohort AOV: night {money(vals.get(True, np.nan))}; day {money(vals.get(False, np.nan))}."
-        if any(x in q for x in ["lowest margin", "worst city", "most negative", "negative city"]):
-            n = full_night.groupby("city")["contribution"].mean().sort_values()
-            return "Night contribution per order by city (ascending):\n" + n.rename("contribution_per_order").to_string()
-        if any(x in q for x in ["contribution", "margin", "profitable", "profitability"]):
-            vals = df.groupby("is_night")["contribution"].mean()
-            return f"Full-cohort contribution/order: night {money(vals.get(True, np.nan))}; day {money(vals.get(False, np.nan))}. Night contribution includes allocated night-store cost."
-        if any(x in q for x in ["share", "percentage of orders", "night orders share"]):
-            return f"Night orders are {100 * df['is_night'].mean():.2f}% of the loaded delivered-order cohort."
-        if "gmv" in q and "city" in q:
-            value_col = "net_gmv" if "net_gmv" in df.columns else "gmv"
-            city = df.groupby("city")[value_col].sum().sort_values(ascending=False)
-            return "Net GMV by city, descending:\n" + city.rename(value_col).to_string()
-        if "order" in q and ("count" in q or "number" in q or "how many" in q):
-            return f"Loaded cleaned delivered orders: {len(df):,}; night orders: {int(df['is_night'].sum()):,}; day orders: {int((~df['is_night']).sum()):,}."
-        if not filtered.empty:
-            return (f"I could not confidently map that wording to a supported metric. The current filters contain "
-                    f"{len(filtered):,} orders. Try asking about the 12 business questions, contribution, city GMV, "
-                    "AOV, on-time delivery, refunds, repeat rate, experiment results, weekly novelty, daytime behaviour, forecast or data quality.")
-        return "No matching data is available under the current filters."
-
-    for item in st.session_state.ask_data_history:
-        with st.chat_message(item["role"]):
-            st.markdown(item["content"])
-
-    prompt = st.chat_input("Ask about profitability, experiment, data quality, forecast…", key="ask_data_chat_input")
-    if prompt:
-        st.session_state.ask_data_history.append({"role": "user", "content": prompt})
-        response = answer_business_question(prompt)
-        st.session_state.ask_data_history.append({"role": "assistant", "content": response})
-        st.rerun()
-
-    if st.button("Clear conversation", key="ask_data_clear"):
-        st.session_state.ask_data_history = []
-        st.rerun()
-
-    st.caption("Example: Which city has the lowest night contribution? · Did free delivery improve margin? · What is the daytime behaviour of night users? · Show the four-week forecast.")
+                st.info(
+                    "Supported topics: night contribution, lowest-margin night city, "
+                    "night repeat rate, AOV, on-time delivery, city-wise GMV and night order count."
+                )
 
 # ======================== 9. Order Explorer =================
 
